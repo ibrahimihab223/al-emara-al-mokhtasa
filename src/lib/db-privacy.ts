@@ -25,7 +25,7 @@ export function getPublishedNotice(locale: "ar" | "en"): PrivacyNoticeRow | null
       .get(locale) as unknown as PrivacyNoticeRow | undefined;
     if (row) return row;
   } catch {
-    /* DB غير متاح على環境 Serverless — العودة إلى البذرة الافتراضية */
+    /* DB غير متاح على بيئة Serverless — العودة إلى البذرة الافتراضية */
   }
   const seed = PRIVACY_NOTICES_SEED.find((n) => n.locale === locale);
   if (seed) {

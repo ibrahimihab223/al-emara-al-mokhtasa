@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe, LogIn, Menu, X, Phone } from "lucide-react";
+import { Globe, LogIn, Menu, UserPlus, X, Phone } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { useI18n } from "@/components/providers";
 import { localePath, otherLocale, switchLocalePath } from "@/lib/i18n";
@@ -113,6 +113,14 @@ export function Header() {
             >
               <LogIn className="h-4 w-4" />
             </Link>
+            <Link
+              href={localePath(locale, "/register")}
+              aria-label={isAr ? "إنشاء حساب جديد" : "Create account"}
+              title={isAr ? "تسجيل جديد" : "Register"}
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition hover:border-gold hover:text-gold sm:inline-flex"
+            >
+              <UserPlus className="h-4 w-4" />
+            </Link>
             <Link href={localePath(locale, "/quote")} className="btn-gold btn-sm hidden sm:inline-flex">
               {dict.common.quote}
             </Link>
@@ -190,6 +198,14 @@ export function Header() {
           >
             <LogIn className="h-3.5 w-3.5" />
             {isAr ? "تسجيل الدخول للوحة التحكم" : "Admin login"}
+          </Link>
+          <Link
+            href={localePath(locale, "/register")}
+            onClick={() => setOpen(false)}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-xs font-semibold text-ivory/55 transition hover:border-gold/40 hover:text-gold"
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            {isAr ? "إنشاء حساب جديد" : "Create account"}
           </Link>
         </div>
       </div>
