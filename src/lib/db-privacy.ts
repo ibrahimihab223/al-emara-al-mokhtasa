@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { blindIndex, decField, encField, randomToken } from "./crypto";
 import { getDb, getUploadDir } from "./db";
+import { PRIVACY_NOTICES_SEED } from "./privacy-seed";
 
 /* ───────────────────────────── إشعار الخصوصية ───────────────────────────── */
 
@@ -18,10 +19,29 @@ export interface PrivacyNoticeRow {
 }
 
 export function getPublishedNotice(locale: "ar" | "en"): PrivacyNoticeRow | null {
-  const row = getDb()
-    .prepare("SELECT * FROM privacy_notices WHERE locale = ? AND published = 1 ORDER BY id DESC LIMIT 1")
-    .get(locale) as unknown as PrivacyNoticeRow | undefined;
-  return row ?? null;
+  try {
+    const row = getDb()
+      .prepare("SELECT * FROM privacy_notices WHERE locale = ? AND published = 1 ORDER BY id DESC LIMIT 1")
+      .get(locale) as unknown as PrivacyNoticeRow | undefined;
+    if (row) return row;
+  } catch {
+    /* DB غير متاح على環境 Serverless — العودة إلى البذرة الافتراضية */
+  }
+  const seed = PRIVACY_NOTICES_SEED.find((n) => n.locale === locale);
+  if (seed) {
+    return {
+      id: 0,
+      locale: seed.locale as "ar" | "en",
+      version: seed.version,
+      title: seed.title,
+      body: seed.body,
+      effective_date: seed.effective_date,
+      published: 1,
+      created_at: seed.effective_date,
+      updated_at: seed.effective_date,
+    };
+  }
+  return null;
 }
 
 export function listNotices(): PrivacyNoticeRow[] {
@@ -49,7 +69,11 @@ export function createNotice(input: { locale: "ar" | "en"; version: string; titl
 
 /** نسخة الإشعار المعتمدة حاليًا لتخزينها مع الطلبات والموافقات */
 export function currentNoticeVersion(locale: "ar" | "en" = "ar"): string {
-  return getPublishedNotice(locale)?.version ?? getPublishedNotice("ar")?.version ?? "1.0";
+  try {
+    return getPublishedNotice(locale)?.version ?? getPublishedNotice("ar")?.version ?? "1.0";
+  } catch {
+    return "1.0";
+  }
 }
 
 /* ───────────────────────────── الموافقات ───────────────────────────── */

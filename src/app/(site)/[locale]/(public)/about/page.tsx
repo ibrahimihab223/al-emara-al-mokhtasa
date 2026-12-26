@@ -7,7 +7,7 @@ import { InnerHero, DirArrow, SectionHead, CtaBand } from "@/components/site/ui"
 import { Reveal } from "@/components/reveal";
 import { getDictionary, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { SITE, telLink } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -204,10 +204,18 @@ export default async function AboutPage({ params }: Props) {
                 <div className="rounded-2xl border border-white/10 bg-ink/50 p-4">
                   <p className="text-[11px] font-semibold text-ivory/40">{dict.footer.metalDept}</p>
                   <p className="mt-1 font-display text-lg font-bold text-ivory" dir="ltr">{SITE.metal.primary.display}</p>
+                  <a href={telLink(SITE.metal.primary.intl)} className="flex items-center justify-between gap-3 rounded-2xl bg-ivory/70 px-4 py-3 transition hover:bg-gold/15" dir="ltr">
+                    <span className="font-display text-lg font-extrabold tracking-wide text-ink">{SITE.metal.primary.display}</span>
+                    <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-gold">{dict.contactPage.callLabel}</span>
+                  </a>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-ink/50 p-4">
                   <p className="text-[11px] font-semibold text-ivory/40">{dict.footer.advDept}</p>
                   <p className="mt-1 font-display text-lg font-bold text-ivory" dir="ltr">{SITE.advertising.primary.display}</p>
+                  <a href={telLink(SITE.advertising.primary.intl)} className="flex items-center justify-between gap-3 rounded-2xl bg-ivory/70 px-4 py-3 transition hover:bg-gold/15" dir="ltr">
+                    <span className="font-display text-lg font-extrabold tracking-wide text-ink">{SITE.advertising.primary.display}</span>
+                    <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-gold">{dict.contactPage.callLabel}</span>
+                  </a>
                 </div>
               </div>
             </div>

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check, ArrowUpRight } from "lucide-react";
 import { InnerHero, DirArrow, SectionHead, CtaBand } from "@/components/site/ui";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { Reveal } from "@/components/reveal";
 import { getDictionary, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
 import { ServiceIcon } from "@/components/site/ui";
-import { SITE, telLink } from "@/lib/site";
+import { SITE, telLink, waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -201,6 +201,15 @@ export default async function AdvertisingPage({ params }: Props) {
           </div>
           <a href={telLink(SITE.advertising.primary.intl)} className="btn-ink shrink-0" dir="ltr">
             {SITE.advertising.primary.display}
+          </a>
+          <a
+            href={waLink(SITE.advertising.primary.intl, dict.common.whatsappText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#128C4B] transition hover:text-ink"
+          >
+            {dict.common.whatsappText}
+            <DirArrow locale={locale} />
           </a>
         </div>
       </section>

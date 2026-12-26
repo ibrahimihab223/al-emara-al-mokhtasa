@@ -984,6 +984,16 @@ function createDb(): DatabaseSync {
   db.exec("PRAGMA secure_delete = ON;");
   db.exec(BASE_SCHEMA);
 
+  // ضمان وجود الأعمدة المطلوبة حتى لو فشل الترحيل V2 (مثلاً عند فقدان مفتاح التشفير)
+  addColumn(db, "quote_requests", "privacy_notice_version", "TEXT");
+  addColumn(db, "quote_requests", "marketing_consent", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(db, "quote_requests", "consent_at", "TEXT");
+  addColumn(db, "quote_requests", "anonymized_at", "TEXT");
+  addColumn(db, "contact_messages", "privacy_notice_version", "TEXT");
+  addColumn(db, "contact_messages", "marketing_consent", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(db, "contact_messages", "consent_at", "TEXT");
+  addColumn(db, "contact_messages", "anonymized_at", "TEXT");
+
   const version = (db.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
   if (version < 2) migrateV2(db);
   const versionAfter2 = (db.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
