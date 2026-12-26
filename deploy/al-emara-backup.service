@@ -1,0 +1,18 @@
+[Unit]
+Description=Al Emara Al Mokhtasa encrypted database + uploads backup
+After=al-emara.service
+Requires=al-emara.service
+
+[Service]
+Type=oneshot
+User=alemara
+Group=alemara
+WorkingDirectory=/opt/al-emara/al-emara-al-mokhtasa
+EnvironmentFile=/opt/al-emara/al-emara-al-mokhtasa/.env.local
+# تشغيل النسخ الاحتياطي المشفّر + التحقق منه
+ExecStart=/usr/bin/node24 /opt/al-emara/al-emara-al-mokhtasa/node_modules/.bin/tsx scripts/security-cli.ts backup --keep 7
+# التحقق من النسخة المنشأة حديثاً (يُنفّذ من داخل السكربت بعد الإنشاء)
+# لا يُحذف أي بيانات حية؛ إذا فشل التحقق يُخرج رمز خطأ ويُسجل في journald
+
+[Install]
+WantedBy=multi-user.target

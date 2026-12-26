@@ -1,0 +1,14 @@
+[Unit]
+Description=Al Emara Al Mokhtasa encrypted daily backup (systemd timer unit)
+After=al-emara.service
+Requires=al-emara.service
+
+[Timer]
+# تشغيل يومياً في الساعة 02:00 بالتوقيت المحلي للخادم
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+# إعادة المحاولة بعد الفشل
+AccuracySec=1h
+
+[Install]
+WantedBy=timers.target

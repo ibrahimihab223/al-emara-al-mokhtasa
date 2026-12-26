@@ -1,0 +1,16 @@
+module.exports = {
+  apps: [
+    {
+      name: "al-emara-al-mokhtasa",
+      script: "node_modules/next/dist/bin/next",
+      args: "start -H 127.0.0.1 -p 3000",
+      cwd: "/opt/al-emara-al-mokhtasa",
+      instances: 1, // قاعدة SQLite المحلية تستخدم اتصالًا واحدًا متزامنًا
+      exec_mode: "fork",
+      env: {
+        NODE_ENV: "production",
+        TRUST_PROXY: "1",
+      },
+    },
+  ],
+};

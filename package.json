@@ -1,0 +1,42 @@
+{
+  "name": "al-emara-al-mokhtasa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "الموقع الرسمي لمؤسسة العمارة المختصة — التشطيبات المعمارية للمعادن والدعاية والإعلان",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "security:cli": "tsx scripts/security-cli.ts",
+    "security:test": "tsx scripts/security-test.ts",
+    "docs:xlsx": "tsx scripts/generate-docs-xlsx.ts",
+    "staging:setup": "tsx deploy/staging-setup.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "lucide-react": "^1.96.0",
+    "next": "15.5.31",
+    "nodemailer": "^11.2.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.188.0",
+    "autoprefixer": "^10.4.20",
+    "exceljs": "^4.4.0",
+    "playwright-core": "^1.56.0",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.0"
+  }
+}

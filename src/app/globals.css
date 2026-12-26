@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-h: 78px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-ink font-body text-ivory antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #f2b300;
+    color: #09090a;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #f2b300;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input[type="file"] {
+    color-scheme: light;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+  .wrap-wide {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold leading-none transition-all duration-300 sm:text-[15px];
+  }
+  .btn-gold {
+    @apply btn bg-gold text-ink hover:bg-gold-300 hover:shadow-glow active:scale-[0.98];
+  }
+  .btn-ink {
+    @apply btn bg-ink text-ivory hover:bg-graphite active:scale-[0.98];
+  }
+  .btn-outline-light {
+    @apply btn border border-white/20 bg-white/[0.03] text-ivory backdrop-blur hover:border-gold hover:text-gold active:scale-[0.98];
+  }
+  .btn-outline-dark {
+    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-ivory active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply px-4 py-2.5 text-xs sm:text-sm;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium;
+  }
+  .chip-light {
+    @apply chip border-ink/10 bg-ink/[0.04] text-ink/75;
+  }
+  .chip-dark {
+    @apply chip border-white/12 bg-white/[0.05] text-ivory/80;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink shadow-sm transition placeholder:text-ink/35 focus:border-gold-600 focus:outline-none focus:ring-4 focus:ring-gold/15;
+  }
+  .field-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/10;
+  }
+
+  .card-light {
+    @apply rounded-3xl border border-ink/[0.08] bg-white shadow-[0_20px_60px_-40px_rgba(9,9,10,0.35)];
+  }
+  .card-dark {
+    @apply rounded-3xl border border-white/[0.08] bg-white/[0.03];
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-gold transition-colors hover:text-gold-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+}
+
+/* ── كشف العناصر عند التمرير ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.65, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.65, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── شريط متحرك ───────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── إخفاء شريط التمرير الأفقي مع الحفاظ على التمرير ───────── */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── خلفيات زخرفية ────────────────────────────────────────── */
+.hero-glow {
+  background:
+    radial-gradient(60% 70% at 28% 42%, rgba(242, 179, 0, 0.16), transparent 62%),
+    radial-gradient(40% 50% at 78% 18%, rgba(255, 211, 77, 0.07), transparent 70%),
+    linear-gradient(180deg, #09090a 0%, #0c0c0e 55%, #09090a 100%);
+}
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.gold-line {
+  background: linear-gradient(90deg, transparent, rgba(242, 179, 0, 0.7), transparent);
+}
+
+/* ── حقول النموذج: إزالة أزرار الأرقام ───────────────────── */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ── كلمة مائية ضخمة ─────────────────────────────────────── */
+.watermark {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
