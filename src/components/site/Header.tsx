@@ -28,12 +28,28 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const isAr = locale === "ar";
+  // الصفحة الرئيسية تعرض زر "اطلب عرض سعر" مرة واحدة فقط داخل الواجهة الرئيسية
+  const showQuoteCta = pathname !== localePath(locale, "/");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled((prev) => {
+        const next = window.scrollY > 24;
+        return prev === next ? prev : next;
+      });
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -68,14 +84,14 @@ export function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
           scrolled || open
-            ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl"
+            ? "border-b border-white/10 bg-ink/95 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.8)]"
             : "border-b border-transparent bg-transparent",
         )}
       >
         <div className="wrap-wide flex h-[78px] items-center justify-between gap-4">
           <Logo />
 
-          <nav aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label={isAr ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-0.5 xl:flex">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -121,15 +137,17 @@ export function Header() {
             >
               <UserPlus className="h-4 w-4" />
             </Link>
-            <Link href={localePath(locale, "/quote")} className="btn-gold btn-sm hidden sm:inline-flex">
-              {dict.common.quote}
-            </Link>
+            {showQuoteCta && (
+              <Link href={localePath(locale, "/quote")} className="btn-gold btn-sm hidden sm:inline-flex">
+                {dict.common.quote}
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={dict.nav.menuOpen}
               aria-expanded={open}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ivory transition hover:border-gold hover:text-gold lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ivory transition hover:border-gold hover:text-gold xl:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -140,7 +158,7 @@ export function Header() {
       {/* قائمة الجوال */}
       <div
         className={cn(
-          "fixed inset-0 z-[70] flex flex-col bg-ink transition-all duration-300 lg:hidden",
+          "fixed inset-0 z-[70] flex flex-col bg-ink transition-all duration-300 xl:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
         aria-hidden={!open}
@@ -180,13 +198,15 @@ export function Header() {
         </nav>
 
         <div className="wrap shrink-0 space-y-3 border-t border-white/10 py-6">
-          <Link
-            href={localePath(locale, "/quote")}
-            onClick={() => setOpen(false)}
-            className="btn-gold w-full"
-          >
-            {dict.common.quote}
-          </Link>
+          {showQuoteCta && (
+            <Link
+              href={localePath(locale, "/quote")}
+              onClick={() => setOpen(false)}
+              className="btn-gold w-full"
+            >
+              {dict.common.quote}
+            </Link>
+          )}
           <a href={telLink(SITE.metal.primary.intl)} className="btn-outline-light w-full" dir="ltr">
             <Phone className="h-4 w-4" />
             {SITE.metal.primary.display}

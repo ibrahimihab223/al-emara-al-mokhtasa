@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { Canvas, useLoader, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { FINISHES, getFinish, type Finish } from "@/lib/finishes";
@@ -23,7 +23,7 @@ function makeStoneTexture(): THREE.Texture | null {
     ctx.fillStyle = `rgba(${shade - 14}, ${shade - 28}, ${shade - 48}, 0.35)`;
     ctx.fillRect(0, y, 512, 2);
   }
-  for (let i = 0; i < 5200; i++) {
+  for (let i = 0; i < 2600; i++) {
     const x = Math.random() * 512;
     const y = Math.random() * 512;
     const a = Math.random() * 0.07;
@@ -70,7 +70,7 @@ function Scene({
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.anisotropy = 8;
+          tex.anisotropy = 4;
           map[f.id] = tex;
         }
       }
@@ -86,23 +86,19 @@ function Scene({
   const finMaterial = useMemo(() => {
     const glossy = gloss === "gloss";
     if (finish.type === "wood") {
-      return new THREE.MeshPhysicalMaterial({
+      return new THREE.MeshStandardMaterial({
         map: textureMap[finish.id] ?? null,
         color: textureMap[finish.id] ? "#ffffff" : finish.color,
-        roughness: glossy ? 0.22 : 0.55,
+        roughness: glossy ? 0.26 : 0.58,
         metalness: 0.05,
-        clearcoat: glossy ? 0.65 : 0.12,
-        clearcoatRoughness: glossy ? 0.18 : 0.45,
-        envMapIntensity: glossy ? 1.15 : 0.75,
+        envMapIntensity: glossy ? 1.2 : 0.8,
       });
     }
-    return new THREE.MeshPhysicalMaterial({
+    return new THREE.MeshStandardMaterial({
       color: finish.color,
-      roughness: glossy ? 0.16 : 0.52,
-      metalness: 0.2,
-      clearcoat: glossy ? 0.75 : 0.14,
-      clearcoatRoughness: glossy ? 0.14 : 0.5,
-      envMapIntensity: glossy ? 1.2 : 0.85,
+      roughness: glossy ? 0.2 : 0.55,
+      metalness: 0.22,
+      envMapIntensity: glossy ? 1.25 : 0.9,
     });
   }, [finish, gloss, textureMap]);
 
@@ -115,23 +111,9 @@ function Scene({
   return (
     <>
       <ResponsiveCamera />
-      <ambientLight intensity={0.4} />
-      <directionalLight
-        castShadow
-        position={[3.5, 5.5, 4.5]}
-        intensity={2.2}
-        color="#fff1d8"
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0004}
-        shadow-camera-left={-3.2}
-        shadow-camera-right={3.2}
-        shadow-camera-top={4.2}
-        shadow-camera-bottom={-1.5}
-        shadow-camera-near={0.5}
-        shadow-camera-far={16}
-      />
-      <directionalLight position={[-4, 2.5, 3]} intensity={0.55} color="#bcd2ff" />
-      <spotLight position={[-2.5, 4.5, 1.5]} angle={0.55} penumbra={1} intensity={1.4} color="#ffd489" />
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[3.5, 5.5, 4.5]} intensity={2.2} color="#fff1d8" />
+      <directionalLight position={[-4, 2.5, 3]} intensity={0.65} color="#bcd2ff" />
 
       <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={5} color="#ffe4bd" scale={[9, 4, 1]} position={[3, 5, 6]} target={[0, 1.3, 0]} />
@@ -142,9 +124,9 @@ function Scene({
 
       <group position={[0, 0, 0]}>
         {/* قاعدة العرض */}
-        <mesh position={[0, 0.06, 0]} receiveShadow castShadow>
-          <cylinderGeometry args={[1.7, 1.78, 0.12, 72]} />
-          <meshPhysicalMaterial color="#131417" roughness={0.5} metalness={0.45} clearcoat={0.2} />
+        <mesh position={[0, 0.06, 0]}>
+          <cylinderGeometry args={[1.7, 1.78, 0.12, 48]} />
+          <meshStandardMaterial color="#131417" roughness={0.5} metalness={0.45} />
         </mesh>
         <mesh position={[0, 0.123, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[1.62, 0.012, 12, 96]} />
@@ -152,12 +134,12 @@ function Scene({
         </mesh>
 
         {/* الجدار الحجري */}
-        <mesh position={[0, 1.42, -0.42]} castShadow receiveShadow>
+        <mesh position={[0, 1.42, -0.42]}>
           <boxGeometry args={[2.52, 2.56, 0.16]} />
           <meshStandardMaterial map={stoneTex ?? undefined} color={stoneTex ? "#ffffff" : "#D6C6AD"} roughness={0.9} metalness={0.02} />
         </mesh>
         {/* غطاء علوي داكن للجدار */}
-        <mesh position={[0, 2.74, -0.42]} castShadow>
+        <mesh position={[0, 2.74, -0.42]}>
           <boxGeometry args={[2.62, 0.06, 0.24]} />
           <meshStandardMaterial color="#1B1C1F" roughness={0.45} metalness={0.5} />
         </mesh>
@@ -168,10 +150,8 @@ function Scene({
             key={x}
             args={[0.155, 2.56, 0.13]}
             radius={0.028}
-            smoothness={4}
+            smoothness={2}
             position={[x, 1.42, 0.02]}
-            castShadow
-            receiveShadow
             material={finMaterial}
           />
         ))}
@@ -185,7 +165,7 @@ function Scene({
         ))}
       </group>
 
-      <ContactShadows position={[0, 0.005, 0]} scale={12} far={3.2} blur={2.2} opacity={0.55} resolution={256} frames={1} color="#000000" />
+      <ContactShadows position={[0, 0.005, 0]} scale={10} far={3.2} blur={2.4} opacity={0.5} resolution={128} frames={1} color="#000000" />
 
       <OrbitControls
         makeDefault
@@ -223,14 +203,6 @@ function RedrawOnChange({ finishId, gloss, active }: { finishId: string; gloss: 
   return null;
 }
 
-function Spin() {
-  const ref = useRef<THREE.Group>(null);
-  useFrame(() => {
-    if (ref.current) ref.current.position.y = 0;
-  });
-  return <group ref={ref} />;
-}
-
 export default function StudioCanvas({
   finishId,
   gloss,
@@ -253,11 +225,10 @@ export default function StudioCanvas({
 
   return (
     <Canvas
-      shadows
       frameloop={reduced ? "demand" : active ? "always" : "never"}
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={{ fov: 32, position: [4.1, 3.0, 6.0], near: 0.1, far: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true, powerPreference: "default", stencil: false }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.0;
@@ -270,7 +241,6 @@ export default function StudioCanvas({
         <Scene finishId={finishId} gloss={gloss} onReady={onReady} />
         <AutoRotateGuard reduced={reduced} />
         <RedrawOnChange finishId={finishId} gloss={gloss} active={reduced || active} />
-        <Spin />
       </Suspense>
     </Canvas>
   );

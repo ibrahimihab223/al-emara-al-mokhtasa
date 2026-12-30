@@ -38,16 +38,16 @@ export function Logo({ tone = "light", className, compact = false }: LogoProps) 
     <Link
       href={localePath(locale, "/")}
       aria-label={dict.brand.full}
-      className={cn("group inline-flex items-center gap-3", className)}
+      className={cn("group inline-flex shrink-0 items-center gap-2.5 sm:gap-3", className)}
     >
-      <LogoMark className="h-11 w-11 shrink-0 transition-transform duration-500 group-hover:-rotate-3" />
+      <LogoMark className="h-9 w-9 shrink-0 transition-transform duration-500 group-hover:-rotate-3 sm:h-11 sm:w-11" />
       {!compact && (
-        <span className="flex flex-col justify-center gap-[3px] leading-none">
+        <span className="flex min-w-0 flex-col justify-center gap-[3px] leading-none">
           {isAr ? (
             <>
               <span
                 className={cn(
-                  "font-display text-[21px] font-extrabold leading-none",
+                  "whitespace-nowrap font-display text-[17px] font-extrabold leading-none sm:text-[21px]",
                   tone === "light" ? "text-ivory" : "text-ink",
                 )}
               >
@@ -55,7 +55,7 @@ export function Logo({ tone = "light", className, compact = false }: LogoProps) 
               </span>
               <span
                 className={cn(
-                  "text-[8.5px] font-semibold uppercase tracking-[0.28em]",
+                  "hidden text-[8px] font-semibold uppercase tracking-[0.24em] sm:block sm:text-[8.5px] sm:tracking-[0.28em]",
                   tone === "light" ? "text-white/55" : "text-ink/55",
                 )}
                 dir="ltr"
@@ -67,7 +67,7 @@ export function Logo({ tone = "light", className, compact = false }: LogoProps) 
             <>
               <span
                 className={cn(
-                  "font-display text-[16px] font-extrabold uppercase leading-none tracking-[0.04em]",
+                  "whitespace-nowrap font-display text-[12px] font-extrabold uppercase leading-none tracking-[0.02em] min-[390px]:text-[13.5px] sm:text-[16px] sm:tracking-[0.04em]",
                   tone === "light" ? "text-ivory" : "text-ink",
                 )}
               >
@@ -75,7 +75,7 @@ export function Logo({ tone = "light", className, compact = false }: LogoProps) 
               </span>
               <span
                 className={cn(
-                  "text-[8.5px] font-semibold uppercase tracking-[0.24em]",
+                  "hidden text-[8px] font-semibold uppercase tracking-[0.18em] sm:block sm:text-[8.5px] sm:tracking-[0.24em]",
                   tone === "light" ? "text-white/55" : "text-ink/55",
                 )}
               >

@@ -18,7 +18,7 @@ export function ServicesTabs() {
 
   return (
     <section className="relative overflow-hidden bg-ivory py-20 text-ink lg:py-28">
-      <div className="pointer-events-none absolute -end-24 top-10 h-80 w-80 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -end-24 top-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(242,179,0,0.12)_0%,rgba(242,179,0,0)_68%)]" aria-hidden="true" />
       <div className="wrap relative">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHead eyebrow={t.eyebrow} title={t.title} accent={t.accent} desc={t.desc} className="max-w-2xl" />

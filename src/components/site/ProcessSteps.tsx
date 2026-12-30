@@ -27,7 +27,7 @@ export function ProcessSteps({ eyebrow, title, accent, desc, steps, tone = "dark
   return (
     <section id={id} className={cn("relative overflow-hidden py-20 lg:py-28", dark ? "bg-coal text-ivory" : "bg-bone text-ink")}>
       {dark && <div className="blueprint-grid absolute inset-0 opacity-30" aria-hidden="true" />}
-      {dark && <div className="pointer-events-none absolute -top-32 end-1/4 h-96 w-96 rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true" />}
+      {dark && <div className="pointer-events-none absolute -top-32 end-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(242,179,0,0.09)_0%,rgba(242,179,0,0)_68%)]" aria-hidden="true" />}
 
       <div className="wrap relative">
         <div className={cn("grid gap-10", image ? "lg:grid-cols-12 lg:items-end" : "")}>

@@ -9,14 +9,14 @@ import { SITE } from "@/lib/site";
 
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-alexandria",
   display: "swap",
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-plex-arabic",
   display: "swap",
 });
@@ -24,7 +24,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   variable: "--font-cormorant",
   display: "swap",
 });

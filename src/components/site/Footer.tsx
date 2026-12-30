@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, MapPin, Mail, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, Mail } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { useI18n } from "@/components/providers";
 import { localePath } from "@/lib/i18n";
@@ -31,7 +31,7 @@ export function Footer() {
     { label: dict.nav.advertising, href: "/advertising" },
     { label: dict.nav.projects, href: "/projects" },
     { label: dict.nav.about, href: "/about" },
-    { label: dict.nav.quote, href: "/quote" },
+    { label: locale === "ar" ? "طلب عرض سعر" : "Get a quote", href: "/quote" },
     { label: dict.nav.contact, href: "/contact" },
   ];
 
@@ -169,10 +169,6 @@ export function Footer() {
             </Link>
             <Link href={localePath(locale, "/privacy/request")} className="inline-flex items-center gap-1 transition hover:text-gold">
               {locale === "ar" ? "طلبات البيانات الشخصية" : "Data Requests"}
-            </Link>
-            <Link href={localePath(locale, "/quote")} className="inline-flex items-center gap-1 transition hover:text-gold">
-              {dict.nav.quote}
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link href={localePath(locale, "/admin")} className="transition hover:text-gold">
               {dict.footer.admin}

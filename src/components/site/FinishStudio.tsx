@@ -30,8 +30,12 @@ class StudioErrorBoundary extends Component<{ children: ReactNode; onError: () =
 
 function hasWebGL(): boolean {
   try {
+    if (typeof window === "undefined" || !("WebGLRenderingContext" in window)) return false;
     const canvas = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }
@@ -66,7 +70,7 @@ export function FinishStudio() {
         setInView(entry.isIntersecting);
         if (entry.isIntersecting) setNear(true);
       },
-      { threshold: 0.03, rootMargin: "320px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 220px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -84,7 +88,7 @@ export function FinishStudio() {
     <section id="studio" className="relative overflow-hidden bg-coal py-20 lg:py-28">
       <div className="blueprint-grid absolute inset-0 opacity-40" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-40 start-1/4 h-[30rem] w-[30rem] rounded-full bg-gold/[0.07] blur-3xl"
+        className="pointer-events-none absolute -top-40 start-1/4 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(242,179,0,0.09)_0%,rgba(242,179,0,0)_68%)]"
         aria-hidden="true"
       />
 
@@ -134,11 +138,11 @@ export function FinishStudio() {
 
               {/* شرائح فوق المشهد */}
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4 sm:p-5">
-                <span className="chip border-white/10 bg-ink/60 text-[11px] text-ivory/70 backdrop-blur-md">
+                <span className="chip border-white/10 bg-ink/80 text-[11px] text-ivory/70">
                   <MousePointer2 className="h-3.5 w-3.5 text-gold" />
                   {t.dragHint}
                 </span>
-                <span className="chip border-gold/25 bg-ink/60 text-[11px] text-gold-300 backdrop-blur-md">
+                <span className="chip border-gold/25 bg-ink/80 text-[11px] text-gold-300">
                   <span
                     className="h-2.5 w-2.5 rounded-full border border-white/30"
                     style={

@@ -44,7 +44,7 @@ export function HomeApplications({ locale, dict }: { locale: Locale; dict: Dicti
                   <span className="font-serif text-[38px] italic leading-none text-gold/90" dir="ltr">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-ink/45 px-3 py-1 text-[10.5px] font-medium text-ivory/80 backdrop-blur-md" dir="ltr">
+                  <span className="rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[10.5px] font-medium text-ivory/80" dir="ltr">
                     {isAr ? item.en : item.title}
                   </span>
                 </div>

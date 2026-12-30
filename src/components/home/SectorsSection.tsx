@@ -52,7 +52,7 @@ export function SectorsSection({ locale, dict }: { locale: Locale; dict: Diction
                   <span className="absolute start-5 top-4 font-serif text-[44px] italic leading-none text-gold/90 drop-shadow-lg sm:start-6 sm:top-5">
                     {card.num}
                   </span>
-                  <span className="chip absolute end-5 top-5 border-white/15 bg-ink/60 text-[11px] text-ivory/85 backdrop-blur-md">
+                  <span className="chip absolute end-5 top-5 border-white/15 bg-ink/80 text-[11px] text-ivory/85">
                     {card.sub}
                   </span>
                 </div>

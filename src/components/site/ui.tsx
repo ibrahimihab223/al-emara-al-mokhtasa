@@ -175,8 +175,8 @@ export function CtaBand({ locale, content, primaryHref = "/quote", secondaryHref
         style={{ backgroundImage: "repeating-linear-gradient(135deg, #000 0 2px, transparent 2px 28px)" }}
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute -end-24 -top-28 h-96 w-96 rounded-full bg-white/25 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-32 start-1/4 h-80 w-80 rounded-full bg-ink/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -end-24 -top-28 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0)_68%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-32 start-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(9,9,10,0.14)_0%,rgba(9,9,10,0)_68%)]" aria-hidden="true" />
 
       <div className="wrap relative grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-8">

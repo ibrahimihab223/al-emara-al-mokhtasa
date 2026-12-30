@@ -45,11 +45,11 @@ export function SelectedWork({ locale, dict }: { locale: Locale; dict: Dictionar
                   className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" aria-hidden="true" />
-                <span className="absolute end-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/40 text-ivory opacity-0 backdrop-blur-md transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink group-hover:opacity-100">
+                <span className="absolute end-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/65 text-ivory opacity-0 transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-semibold text-gold-300 backdrop-blur-sm">
+                  <span className="rounded-full border border-gold/30 bg-ink/55 px-3 py-1 text-[11px] font-semibold text-gold-300">
                     {isAr ? project.tagAr : project.tagEn}
                   </span>
                   <h3 className="mt-3 font-display text-lg font-bold leading-8 text-ivory sm:text-xl">

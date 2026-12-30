@@ -38,7 +38,7 @@ export function WhatsAppFab() {
     <div className="fixed bottom-5 end-4 z-40 flex flex-col items-end gap-3 sm:bottom-7 sm:end-6">
       <div
         className={cn(
-          "flex w-[270px] origin-bottom flex-col gap-2 rounded-3xl border border-white/10 bg-ink/95 p-3 shadow-lift backdrop-blur-xl transition-all duration-300",
+          "flex w-[270px] origin-bottom flex-col gap-2 rounded-3xl border border-white/10 bg-ink p-3 shadow-lift transition-all duration-300",
           open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0",
         )}
       >

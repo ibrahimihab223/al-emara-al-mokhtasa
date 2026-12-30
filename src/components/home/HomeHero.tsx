@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MousePointer2 } from "lucide-react";
 import { DirArrow } from "@/components/site/ui";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionary";
@@ -18,7 +17,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
           alt={locale === "ar" ? "واجهة مؤسسة العمارة المختصة" : "Al Emara Al Mokhtasa facade"}
           fill
           sizes="100vw"
-          quality={95}
+          quality={80}
           priority
           className="object-cover object-center"
         />
@@ -27,30 +26,18 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
       {/* تظليل لضمان تباين النص فوق الصورة */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 hidden lg:block z-10",
+          "pointer-events-none absolute inset-0 z-10 hidden lg:block",
           isAr ? "bg-gradient-to-l from-ink via-ink/70 to-transparent" : "bg-gradient-to-r from-ink via-ink/70 to-transparent",
         )}
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30 lg:hidden z-10" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink to-transparent z-10" />
-
-      {/* تلميح */}
-      <div
-        className={cn(
-          "pointer-events-none absolute top-[108px] z-20 hidden items-center gap-2 text-[11px] text-ivory/40 xl:flex",
-          isAr ? "left-10" : "right-10",
-        )}
-        dir="ltr"
-      >
-        <MousePointer2 className="h-3.5 w-3.5 text-gold/70" />
-        <span>{t.hint}</span>
-      </div>
+      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/30 lg:hidden" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-ink to-transparent" />
 
       <div className="wrap relative z-20 flex min-h-[calc(100svh-78px)] flex-col">
         <div className="flex flex-1 items-end pb-10 pt-12 lg:items-center lg:pb-24 lg:pt-8">
           <div className="max-w-[640px]">
-            <div className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md">
+            <div className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-white/15 bg-ink/35 px-4 py-1.5">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
@@ -59,7 +46,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
             </div>
 
             <h1
-              className="mt-6 animate-fade-up text-balance font-display text-[40px] font-extrabold leading-[1.12] text-ivory sm:text-6xl lg:text-[72px] xl:text-[82px]"
+              className="mt-6 animate-fade-up text-balance font-display text-[36px] font-extrabold leading-[1.14] text-ivory sm:text-6xl sm:leading-[1.12] lg:text-[72px] xl:text-[82px]"
               style={{ animationDelay: "90ms" }}
             >
               {t.title1}
@@ -82,7 +69,10 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
               {t.desc}
             </p>
 
-            <div className="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "310ms" }}>
+            <div
+              className="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: "310ms" }}
+            >
               <Link href={localePath(locale, "/quote")} className="btn-gold px-7 py-4">
                 {t.primary}
                 <DirArrow locale={locale} />

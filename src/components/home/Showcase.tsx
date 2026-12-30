@@ -52,7 +52,7 @@ export function Showcase({ locale, dict }: { locale: Locale; dict: Dictionary })
                     className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/5 transition-opacity duration-500 group-hover:from-ink group-hover:via-ink/55" aria-hidden="true" />
-                  <span className="absolute end-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/40 text-ivory backdrop-blur-md transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
+                  <span className="absolute end-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/65 text-ivory transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">

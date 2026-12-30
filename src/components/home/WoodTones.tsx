@@ -12,7 +12,7 @@ export function WoodTones({ locale, dict }: { locale: Locale; dict: Dictionary }
 
   return (
     <section id="wood-tones" className="relative overflow-hidden bg-ivory py-20 text-ink lg:py-28">
-      <div className="pointer-events-none absolute -start-32 top-24 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -start-32 top-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(242,179,0,0.12)_0%,rgba(242,179,0,0)_68%)]" aria-hidden="true" />
       <div className="wrap relative">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHead eyebrow={t.eyebrow} title={t.title} accent={t.accent} desc={t.desc} className="max-w-2xl" />
@@ -36,7 +36,7 @@ export function WoodTones({ locale, dict }: { locale: Locale; dict: Dictionary }
                       className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80" aria-hidden="true" />
-                    <span className="absolute start-4 top-4 rounded-full border border-white/20 bg-ink/45 px-3 py-1 text-[10.5px] font-semibold text-ivory/90 backdrop-blur-md">
+                    <span className="absolute start-4 top-4 rounded-full border border-white/20 bg-ink/70 px-3 py-1 text-[10.5px] font-semibold text-ivory/90">
                       {t.eyebrow}
                     </span>
                     <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
@@ -72,7 +72,7 @@ export function WoodTones({ locale, dict }: { locale: Locale; dict: Dictionary }
               <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
               <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
                 {ct.items.map((item) => (
-                  <span key={item.title} className="rounded-full border border-white/15 bg-ink/55 px-3.5 py-1.5 text-[11px] font-semibold text-ivory/90 backdrop-blur-md">
+                  <span key={item.title} className="rounded-full border border-white/15 bg-ink/75 px-3.5 py-1.5 text-[11px] font-semibold text-ivory/90">
                     {item.title}
                   </span>
                 ))}
