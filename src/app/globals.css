@@ -35,6 +35,19 @@
   input[type="file"] {
     color-scheme: light;
   }
+  select {
+    color-scheme: dark;
+  }
+  select option,
+  select optgroup {
+    background-color: #14161a;
+    color: #f4f0e8;
+  }
+  select.field option,
+  select.field optgroup {
+    background-color: #ffffff;
+    color: #14161a;
+  }
 }
 
 @layer components {
