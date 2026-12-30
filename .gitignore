@@ -24,6 +24,9 @@ next-env.d.ts
 .env.local
 .env*.local
 
+# vercel local link
+.vercel
+
 # misc
 .DS_Store
 *.pem
