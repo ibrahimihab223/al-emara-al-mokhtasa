@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE, telLink } from "@/lib/site";
-import { getPublishedNotice } from "@/lib/db-privacy";
+import { getPublicNoticeVersion } from "@/lib/public-notice";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export default async function QuotePage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.quote;
   const isAr = locale === "ar";
-  const noticeVersion = getPublishedNotice(locale)?.version ?? getPublishedNotice("ar")?.version ?? "1.0";
+  const noticeVersion = await getPublicNoticeVersion(locale);
 
   return (
     <>

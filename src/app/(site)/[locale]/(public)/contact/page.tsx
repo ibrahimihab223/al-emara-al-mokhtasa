@@ -7,7 +7,7 @@ import { Reveal } from "@/components/reveal";
 import { getDictionary, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE, telLink, waLink } from "@/lib/site";
-import { getPublishedNotice } from "@/lib/db-privacy";
+import { getPublicNoticeVersion } from "@/lib/public-notice";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: Props) {
   const dict = getDictionary(locale);
   const t = dict.contactPage;
   const isAr = locale === "ar";
-  const noticeVersion = getPublishedNotice(locale)?.version ?? getPublishedNotice("ar")?.version ?? "1.0";
+  const noticeVersion = await getPublicNoticeVersion(locale);
 
   return (
     <>

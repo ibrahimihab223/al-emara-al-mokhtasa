@@ -83,7 +83,16 @@ async function finalizeLogin(
   redirect(target);
 }
 
-export async function loginAction(_prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
+export async function loginAction(prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
+  try {
+    return await loginActionInner(prev, formData);
+  } catch (error) {
+    console.error("[login] unavailable:", error instanceof Error ? error.message : error);
+    return { error: "تعذر تسجيل الدخول حاليًا. حاول مرة أخرى بعد قليل." };
+  }
+}
+
+async function loginActionInner(_prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
   const locale = safeLocale(formData.get("locale"));
   const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 200);
   const password = String(formData.get("password") ?? "");
@@ -174,7 +183,16 @@ export async function loginAction(_prev: LoginState | undefined, formData: FormD
   return {};
 }
 
-export async function verifyMfaAction(_prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
+export async function verifyMfaAction(prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
+  try {
+    return await verifyMfaActionInner(prev, formData);
+  } catch (error) {
+    console.error("[mfa] unavailable:", error instanceof Error ? error.message : error);
+    return { error: "تعذر التحقق حاليًا. حاول مرة أخرى بعد قليل." };
+  }
+}
+
+async function verifyMfaActionInner(_prev: LoginState | undefined, formData: FormData): Promise<LoginState> {
   const locale = safeLocale(formData.get("locale"));
   const next = safeNext(formData.get("next"), locale);
   const code = String(formData.get("code") ?? "").trim().slice(0, 40);

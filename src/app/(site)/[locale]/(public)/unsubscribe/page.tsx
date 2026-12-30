@@ -5,7 +5,6 @@ import { CheckCircle2, MailX } from "lucide-react";
 import { InnerHero } from "@/components/site/ui";
 import { getDictionary, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
-import { getConsentByToken, withdrawConsentByToken } from "@/lib/db-privacy";
 import { writeAudit } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
@@ -31,17 +30,28 @@ async function withdrawAction(formData: FormData) {
   "use server";
   const token = String(formData.get("token") ?? "").slice(0, 200);
   const locale = formData.get("locale") === "en" ? "en" : "ar";
-  const result = withdrawConsentByToken(token);
-  if (result.ok) {
-    writeAudit({
-      action: "consent.withdraw",
-      entityType: "consent",
-      entityId: result.id ?? null,
-      result: "success",
-      metadata: { via: "unsubscribe_page" },
-    });
+  let ok = false;
+  try {
+    const { withdrawConsentByToken } = await import("@/lib/db-privacy");
+    const result = withdrawConsentByToken(token);
+    if (result.ok) {
+      ok = true;
+      try {
+        writeAudit({
+          action: "consent.withdraw",
+          entityType: "consent",
+          entityId: result.id ?? null,
+          result: "success",
+          metadata: { via: "unsubscribe_page" },
+        });
+      } catch {
+        /* ignore audit failure */
+      }
+    }
+  } catch {
+    /* قاعدة البيانات غير متاحة */
   }
-  redirect(`/${locale}/unsubscribe?token=${encodeURIComponent(token)}&done=1`);
+  redirect(`/${locale}/unsubscribe?token=${encodeURIComponent(token)}&${ok ? "done=1" : "failed=1"}`);
 }
 
 export default async function UnsubscribePage({ params, searchParams }: Props) {
@@ -52,7 +62,16 @@ export default async function UnsubscribePage({ params, searchParams }: Props) {
   const sp = await searchParams;
   const tokenRaw = typeof sp.token === "string" ? sp.token : "";
   const done = sp.done === "1";
-  const consent = tokenRaw ? getConsentByToken(tokenRaw) : null;
+  const failed = sp.failed === "1";
+  let consent: Awaited<ReturnType<typeof import("@/lib/db-privacy").getConsentByToken>> = null;
+  if (tokenRaw && !failed) {
+    try {
+      const { getConsentByToken } = await import("@/lib/db-privacy");
+      consent = getConsentByToken(tokenRaw);
+    } catch {
+      consent = null;
+    }
+  }
   const marketing = consent && consent.purpose === "marketing" ? consent : null;
 
   return (
@@ -117,9 +136,13 @@ export default async function UnsubscribePage({ params, searchParams }: Props) {
             ) : (
               <>
                 <p className="text-sm leading-8 text-ink/60">
-                  {ar
-                    ? "رابط إلغاء الاشتراك غير مكتمل أو غير صالح. استخدم الرابط الكامل المرسل مع رسالتك التسويقية، أو قدّم طلب سحب الموافقة من صفحة طلبات الخصوصية."
-                    : "The unsubscribe link is incomplete or invalid. Use the full link included in your marketing message, or submit a consent withdrawal request via the privacy request page."}
+                  {failed
+                    ? ar
+                      ? "تعذّر تنفيذ سحب الموافقة حاليًا. يرجى المحاولة لاحقًا أو تقديم طلب سحب الموافقة من صفحة طلبات الخصوصية."
+                      : "We could not process the withdrawal right now. Please try again later or submit a withdrawal request via the privacy request page."
+                    : ar
+                      ? "رابط إلغاء الاشتراك غير مكتمل أو غير صالح. استخدم الرابط الكامل المرسل مع رسالتك التسويقية، أو قدّم طلب سحب الموافقة من صفحة طلبات الخصوصية."
+                      : "The unsubscribe link is incomplete or invalid. Use the full link included in your marketing message, or submit a consent withdrawal request via the privacy request page."}
                 </p>
                 <Link href={localePath(locale, "/privacy/request")} className="btn-gold mt-6">
                   {ar ? "تقديم طلب سحب الموافقة" : "Submit a withdrawal request"}

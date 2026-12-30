@@ -2,6 +2,9 @@
   "name": "al-emara-al-mokhtasa",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "الموقع الرسمي لمؤسسة العمارة المختصة — التشطيبات المعمارية للمعادن والدعاية والإعلان",
   "scripts": {
     "dev": "next dev -p 3000",

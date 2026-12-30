@@ -1,5 +1,6 @@
-import { DatabaseSync } from "node:sqlite";
+import type { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
+import os from "node:os";
 import crypto from "node:crypto";
 import path from "node:path";
 import { hashPassword } from "./password";
@@ -171,7 +172,14 @@ const globalForDb = globalThis as unknown as {
 
 export function getDataDir(): string {
   if (!globalForDb.__amDataDir) {
-    globalForDb.__amDataDir = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), "data"));
+    if (process.env.DATA_DIR) {
+      globalForDb.__amDataDir = path.resolve(process.env.DATA_DIR);
+    } else if (process.env.VERCEL) {
+      // بيئة Vercel Serverless: مجلد المشروع للقراءة فقط — نستخدم /tmp القابل للكتابة (مؤقت لكل نسخة)
+      globalForDb.__amDataDir = path.join(os.tmpdir(), "al-emara-data");
+    } else {
+      globalForDb.__amDataDir = path.resolve(path.join(process.cwd(), "data"));
+    }
   }
   return globalForDb.__amDataDir;
 }
@@ -977,7 +985,14 @@ function createDb(): DatabaseSync {
     /* ignore */
   }
 
-  const db = new DatabaseSync(path.join(getDataDir(), "app.db"));
+  // تحميل كسول لـ node:sqlite حتى لا يفشل استيراد الوحدة على بيئات لا تدعمه
+  // (مثل Node 20 أو بعض بيئات Serverless) — الفشل يظهر فقط عند محاولة استخدام قاعدة البيانات.
+  const getBuiltin = (process as unknown as { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule;
+  const sqliteMod = typeof getBuiltin === "function" ? (getBuiltin.call(process, "node:sqlite") as typeof import("node:sqlite") | undefined) : undefined;
+  if (!sqliteMod?.DatabaseSync) {
+    throw new Error("SQLITE_RUNTIME_UNAVAILABLE: node:sqlite requires Node.js 22.5+ (or 22.13+ without flag)");
+  }
+  const db = new sqliteMod.DatabaseSync(path.join(getDataDir(), "app.db"));
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA foreign_keys = ON;");
   db.exec("PRAGMA busy_timeout = 5000;");

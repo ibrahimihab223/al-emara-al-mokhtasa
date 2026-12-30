@@ -6,7 +6,7 @@ import { InnerHero } from "@/components/site/ui";
 import { Reveal } from "@/components/reveal";
 import { getDictionary, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
-import { getPublishedNotice } from "@/lib/db-privacy";
+import { getPublicNotice } from "@/lib/public-notice";
 
 export const dynamic = "force-dynamic";
 
@@ -31,8 +31,7 @@ export default async function PrivacyPage({ params }: Props) {
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const ar = locale === "ar";
-  const notice = getPublishedNotice(locale) ?? getPublishedNotice("ar");
-  if (!notice) notFound();
+  const notice = await getPublicNotice(locale);
 
   return (
     <>

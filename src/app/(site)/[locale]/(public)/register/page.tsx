@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function RegisterPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = raw === "en" ? "en" : "ar";
-  const session = await getSession();
+  const session = await getSession().catch(() => null);
 
   // إذا كان المستخدم مسجل دخول بالفعل، يُحوَّل إلى اللوحة أو الرئيسية
   if (session) {

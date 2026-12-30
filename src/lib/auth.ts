@@ -74,6 +74,15 @@ export function createSessionForUser(user: { id: number; email: string; name: st
 
 /** حل رمز الجلسة إلى مستخدم نشط مع فحص الإبطال والمهل الزمنية وتحديث آخر نشاط */
 export function resolveSessionToken(token: string | undefined | null): SessionUser | null {
+  try {
+    return resolveSessionTokenUnsafe(token);
+  } catch {
+    // قاعدة البيانات/الأسرار غير متاحة (Serverless) — نفشل مغلقًا: لا جلسة
+    return null;
+  }
+}
+
+function resolveSessionTokenUnsafe(token: string | undefined | null): SessionUser | null {
   if (!token || token.length < 20) return null;
   const tokenHash = hashToken(token);
   const row = getAuthSessionByTokenHash(tokenHash);
